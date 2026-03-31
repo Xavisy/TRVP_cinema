@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinema Cashier Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Cinema Cashier Panel</h1>
+      <p>Session and booking management</p>
+    </header>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Sessions</h2>
+        <button id="openCreateSessionBtn">Add Session</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Movie</th>
+              <th>Start</th>
+              <th>Duration</th>
+              <th>Hall</th>
+              <th>Capacity</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="sessionsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Bookings for selected session</h2>
+        <div>
+          <span id="selectedSessionLabel">No session selected</span>
+          <button id="openCreateBookingBtn" disabled>Add Booking</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full name</th>
+              <th>Tickets</th>
+              <th>Session ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="sessionModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="sessionModalTitle">Add Session</h3>
+
+      <form id="sessionForm">
+        <input type="hidden" id="sessionId" />
+
+        <label>
+          Movie title
+          <input type="text" id="movieTitle" required />
+        </label>
+
+        <label>
+          Start date and time
+          <input type="datetime-local" id="startDateTime" required />
+        </label>
+
+        <label>
+          Duration (minutes)
+          <input type="number" id="durationMinutes" min="1" required />
+        </label>
+
+        <label>
+          Hall
+          <select id="hallId" required></select>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit">Save</button>
+          <button type="button" id="closeSessionModalBtn" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="bookingModalTitle">Add Booking</h3>
+
+      <form id="bookingForm">
+        <input type="hidden" id="bookingId" />
+
+        <label>
+          Full name
+          <input type="text" id="bookingFullName" required />
+        </label>
+
+        <label>
+          Tickets count
+          <input type="number" id="bookingTicketsCount" min="1" required />
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit">Save</button>
+          <button type="button" id="closeBookingModalBtn" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="moveBookingModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Move Booking</h3>
+
+      <form id="moveBookingForm">
+        <input type="hidden" id="moveBookingId" />
+
+        <label>
+          Target session
+          <select id="targetSessionId" required></select>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit">Move</button>
+          <button type="button" id="closeMoveBookingModalBtn" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
